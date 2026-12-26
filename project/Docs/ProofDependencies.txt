@@ -1,0 +1,33 @@
+SphericalDesigns.equal_weight_spherical_designs axioms #[propext, Classical.choice, Quot.sound]
+visited SphericalDesigns.manuscriptClaim
+visited SphericalDesigns.squareDesign_through_125
+visited SphericalDesigns.squareDesign_middle
+visited SphericalDesigns.squareDesign_from_999
+visited brouwer_fixed_point
+visited SphericalDesigns.Orbits.correct
+visited SphericalDesigns.Dense.allFinite
+visited SphericalDesigns.Dense.Ready.frame
+visited SphericalDesigns.Dense.Ready.correct
+visited SphericalDesigns.Dense.Layout.shifted_inj
+visited SphericalDesigns.Dense.harmonic_zero
+visited SphericalDesigns.signed_taylor_sample_lower
+visited SphericalDesigns.Construction.Arc.Row.compare
+visited SphericalDesigns.Construction.Triangle.matrices
+visited SphericalDesigns.Mask.Tail.retained_true_coercivity
+visited SphericalDesigns.Mask.Tail.priced_cap_site
+visited SphericalDesigns.Mask.Tail.cap_population
+visited SphericalDesigns.Mask.Tail.signed_cap_sum
+visited SphericalDesigns.Mask.Tail.all_signed_lower
+visited SphericalDesigns.Construction.Dual.verified
+visited SphericalDesigns.Construction.Dual.sum_root
+visited SphericalDesigns.Construction.Dual.two_poles
+visited SphericalDesigns.Construction.Dual.combined_radius
+visited SphericalDesigns.Construction.Motion.product
+visited SphericalDesigns.Construction.Bridge.design
+visited SphericalDesigns.Construction.Window.complete
+degrees 1..9 and 10..125 checked individually
+L 127..999 checked individually, 17 spans, 873 charts, 1746 parity inputs
+uniform latitude cells 00..24 checked individually
+SphericalDesigns.equal_weight_spherical_designs local modules 13471, declarations 1480740, theorems 1447013
+visited all 447579 named Dense input row proofs
+all 1510039 local theorems axioms #[propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+import SphericalDesigns.Bridge.Output
+open SphericalDesigns.Construction
+#print axioms Bridge.quarter_range
+#print axioms Bridge.as_preliminary
+#print axioms Bridge.preliminary_difference
+#print axioms Bridge.q_symm
+#print axioms Bridge.smooth_hermitian
+#print axioms Bridge.real_pair
+#print axioms Bridge.polar_cont
+#print axioms Bridge.polar_decay
+#print axioms Bridge.polar_series
+#print axioms Bridge.polar_eq
+#print axioms Bridge.turn_angle
+#print axioms Bridge.turn_read
+#print axioms Bridge.full_flip
+#print axioms Bridge.scaled_initial
+#print axioms Bridge.polar_action
+#print axioms Bridge.full_defect
+#print axioms Bridge.actual_even
+#print axioms Bridge.correct_unrounded
+#print axioms Bridge.compact_cont
+#print axioms Bridge.compact_hermitian
+#print axioms Bridge.pulse_eq
+#print axioms Bridge.pulse_coeff
+#print axioms Bridge.pulse_tail
+#print axioms Bridge.pulse_series
+#print axioms Bridge.full_north
+#print axioms Bridge.full_nulls
+#print axioms Bridge.box_iff
+#print axioms Bridge.box_nonempty
+#print axioms Bridge.box_compact
+#print axioms Bridge.box_convex
+#print axioms Bridge.extract_box
+#print axioms Bridge.trial_cont
+#print axioms Bridge.trial_fixed
+#print axioms Bridge.balance_iff
+#print axioms Bridge.balanced
+#print axioms Bridge.observe_balanced
+#print axioms Bridge.selected_balanced
+#print axioms Bridge.fixed_zonal
+#print axioms Bridge.update_cont
+#print axioms Bridge.design
+

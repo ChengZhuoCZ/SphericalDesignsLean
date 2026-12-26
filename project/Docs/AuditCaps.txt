@@ -1,0 +1,4 @@
+'SphericalDesigns.Mask.Tail.priced_cap_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphericalDesigns.Mask.Tail.cap_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphericalDesigns.Mask.Tail.original954_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphericalDesigns.Mask.Tail.signed_cap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

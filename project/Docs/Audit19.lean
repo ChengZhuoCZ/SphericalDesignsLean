@@ -1,0 +1,25 @@
+import SphericalDesigns.LatitudeEdgeDistinction
+import SphericalDesigns.LatitudeCharacteristicNonlinear
+import SphericalDesigns.LatitudeMassReduction
+import SphericalDesigns.LatitudeExteriorRealFormula
+import SphericalDesigns.LatitudeGlobalBank
+import SphericalDesigns.LatitudeExteriorParamForm
+import SphericalDesigns.LatitudeParamGrid
+import SphericalDesigns.LatitudeRealEntries
+import SphericalDesigns.EndpointFiniteMatrix
+open SphericalDesigns.Construction
+open Latitude.Kernel
+#print axioms Characteristic.factorization
+#print axioms Characteristic.parameter_moment
+#print axioms Characteristic.source_fourier
+#print axioms Characteristic.exterior_fourier
+#print axioms Characteristic.mass_fourier
+#print axioms Characteristic.recurrence
+#print axioms Characteristic.real_characteristic
+#print axioms Characteristic.series_error
+#print axioms Characteristic.physical_scalar
+#print axioms Operator.sample_mod
+#print axioms Operator.actual_edge_accuracy
+#print axioms BoxFFT.DC.asymmetric_edges
+#print axioms BoxFFT.Param.portable_horner
+#print axioms EndpointMatrix.l1_power_inverse

@@ -1,0 +1,3 @@
+import SphericalDesigns.ExactC313.TrueEndpoint
+#print axioms SphericalDesigns.ExactC313.true_endpoint_lower
+#print axioms SphericalDesigns.ExactC313.trueBlock_cells

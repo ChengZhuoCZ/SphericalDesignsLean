@@ -1,0 +1,16 @@
+import SphericalDesigns.UniformProduct
+import SphericalDesigns.GradientOrthonormality
+import SphericalDesigns.SpectralCoordinates
+import SphericalDesigns.RadialBasis
+import SphericalDesigns.SphereOrthonormality
+import SphericalDesigns.ResidueParseval
+#print axioms SphericalDesigns.Polar.fluxD
+#print axioms SphericalDesigns.Polar.radInn_step
+#print axioms SphericalDesigns.Polar.normalized_radialL2
+#print axioms SphericalDesigns.Polar.normMode_pair
+#print axioms SphericalDesigns.Construction.sampled_ring_energy
+
+#print axioms SphericalDesigns.Polar.uniform_design_product
+#print axioms SphericalDesigns.Polar.gradient_orthonormal
+#print axioms SphericalDesigns.Polar.spectral_parseval
+#print axioms SphericalDesigns.Polar.radial_basis_expansion

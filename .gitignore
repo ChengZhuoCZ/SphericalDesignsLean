@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/README.md
+!/SHA256SUMS
+!/restore.py
+!/omitted.txt
+!/project/
+!/project/**
+project/.lake/
+project/.work/

@@ -1,0 +1,184 @@
+--- a/SphericalDesigns.lean
++++ b/SphericalDesigns.lean
+@@ -1,4 +1,7 @@
+-/- Partial formalization; the all-degree manuscript theorem has not been proved. -/
++/- Library entry point for equal-weight spherical designs on the unit two-sphere.
++The natural and integer formulations are in SphericalDesigns.MainTheorem.
++SphericalDesigns.SurfaceCoordinates identifies the area measure in spherical coordinates. -/
++import SphericalDesigns.MainTheorem
+ import SphericalDesigns.Bounds
+ import SphericalDesigns.SignedSamples
+ import SphericalDesigns.Certificates
+@@ -136,3 +139,46 @@
+ import SphericalDesigns.Direct954.ReplacementNorm
+ import SphericalDesigns.FullPole.Inverse
+ import SphericalDesigns.LatitudeMassJets
++
++import SphericalDesigns.FirstDegrees
++import SphericalDesigns.WindTail.NativeCapSum
++import SphericalDesigns.Longitude.Group
++import SphericalDesigns.WindTail.AllSigned
++import SphericalDesigns.Counts.HighFrame
++import SphericalDesigns.Orbits.Through125
++
++import SphericalDesigns.Box954.LowCriterion
++import SphericalDesigns.Low.Frame
++
++import SphericalDesigns.Bessel.Quadratic
++import SphericalDesigns.Arc.Criterion
++import SphericalDesigns.Arc.Cells
++import SphericalDesigns.Arc.Masses
++import SphericalDesigns.Arc.Uniform
++import SphericalDesigns.Enclosure.Jets
++import SphericalDesigns.Moments.Tables
++import SphericalDesigns.Gram.Samples
++import SphericalDesigns.Gram.Index
++import SphericalDesigns.Gram.Bounded
++import SphericalDesigns.Gram.Change
++import SphericalDesigns.Triangle.Cover
++import SphericalDesigns.Dual.Taylor
++import SphericalDesigns.Dual.Chosen
++import SphericalDesigns.Dual.Physical
++import SphericalDesigns.Dual.Six
++import SphericalDesigns.Aliases.Initial
++import SphericalDesigns.Motion.Joint
++import SphericalDesigns.Bridge.Equation
++import SphericalDesigns.Bridge.Continuity
++import SphericalDesigns.Bridge.Exterior
++import SphericalDesigns.Bridge.Output
++import SphericalDesigns.Deficit.Bank
++import SphericalDesigns.Stencil.Fit
++
++import SphericalDesigns.Multipliers.Ledger
++import SphericalDesigns.Dual.Verified
++
++import SphericalDesigns.Printed
++import SphericalDesigns.Dense.Through374
++import SphericalDesigns.UniformConclusion
++import SphericalDesigns.SurfaceCoordinates
+--- a/SphericalDesigns/Box954/CanonicalTrial.lean
++++ b/SphericalDesigns/Box954/CanonicalTrial.lean
+@@ -1,3 +1,4 @@
++import SphericalDesigns.PolygonAngles
+ import SphericalDesigns.Box954.CanonicalRing
+ import SphericalDesigns.Box954.TrialDomain
+ import SphericalDesigns.Box954.FamilyContinuity
+@@ -17,7 +18,6 @@
+  zeroB:∑i,bn i=0
+ def LocalDirections.energy{j:Fin 504}(V:LocalDirections j):ℝ:=
+  (∑i,((V.an i)^2+(V.ae i)^2))+(∑i,((V.bn i)^2+(V.be i)^2))
+-def polygonAngle(N:ℕ)(phase:ℝ)(i:Fin N):ℝ:=2*π*(i.val+phase)/N
+ def canonSite(q:chartCell)(a b:Fin 504→ℝ)(j:Fin 504)(v:LocalDirections j):AtSite j:=
+  let X:=q.val true j;let Y:=q.val false j
+  let s:=physicalSpread j X Y;let z:=siteZ j X
+--- a/SphericalDesigns/Box954/SourceFourier.lean
++++ b/SphericalDesigns/Box954/SourceFourier.lean
+@@ -1,15 +1,9 @@
++import SphericalDesigns.PolygonPhase
+ import SphericalDesigns.Box954.CanonicalVertices
+ import SphericalDesigns.MeasuredColumns
+ namespace SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert
+ open Real Finset SphericalDesigns.Polar
+ noncomputable section
+-def anchorAngle(N:ℕ)(s:ℝ):ℝ:=2*π*s/N
+-lemma phaseat(q m:ℕ)(s:ℝ)(i:Fin q):
+- phase m (polygonAngle q s i)=(rootUnity q)^(i.val*m)*phase m (anchorAngle q s):=by
+- rw[pow_mul,←longitude_phase]
+- unfold phase polygonAngle anchorAngle longitude
+- rw[←Complex.exp_nat_mul,←Complex.exp_add]
+- congr 1;push_cast;ring
+ lemma ringSource(q:ℕ)(hq:q≠0)(m k:ℕ)(θ s:ℝ):
+  (∑i:Fin q,measuredMode m k (latlon θ (polygonAngle q s i)))=
+    if q∣m then (q:ℂ)*measuredMode m k (latlon θ (anchorAngle q s)) else 0:=by
+--- a/SphericalDesigns/RealFiniteRing.lean
++++ b/SphericalDesigns/RealFiniteRing.lean
+@@ -1,5 +1,5 @@
+ import SphericalDesigns.RealRingEnergy
+-import SphericalDesigns.Box954.SourceFourier
++import SphericalDesigns.PolygonPhase
+ namespace SphericalDesigns.Construction
+ open Finset Complex ZMod SphericalDesigns.Polar Latitude.PhysicalMass954.BoxCert
+ noncomputable section
+--- a/SphericalDesigns/StaggeredYoung.lean
++++ b/SphericalDesigns/StaggeredYoung.lean
+@@ -1,4 +1,4 @@
+-import SphericalDesigns.Box954.SourceFourier
++import SphericalDesigns.PolygonAngles
+ import SphericalDesigns.Interval.ResidueCosts
+ namespace SphericalDesigns.Construction.Staggered
+ open Finset Complex
+--- a/SphericalDesigns/WindTail/CapLedger.lean
++++ b/SphericalDesigns/WindTail/CapLedger.lean
+@@ -1,5 +1,4 @@
+ import SphericalDesigns.WindTail.MeridianFrame
+-import SphericalDesigns.StaggeredYoung
+ namespace SphericalDesigns.Mask.Tail
+ open Real Finset Sample Coefficients SphericalDesigns.Wind SphericalDesigns.Polar
+ noncomputable section
+@@ -10,7 +9,7 @@
+  {y:ℝ}(disp:|y-centerAt L (2*n+1) j|≤9/10):sin (y/L)≠0:=by
+  let W:=mesh L (2*n+1);let c:=centerAt L (2*n+1) j
+  have mp:0<((2*n+1:ℕ):ℝ):=by positivity
+- have mid:((n:ℝ)+1/2)*W=π*L:=by dsimp[W,mesh,Tperiod];push_cast;field_simp <;>ring
++ have mid:((n:ℝ)+1/2)*W=π*L:=by dsimp[W,mesh,Tperiod];push_cast;field_simp
+  have ce:c=((j:ℝ)+3/4)*W:=by dsimp[c,centerAt,W];ring
+  have rw0:0≤(j:ℝ)*W:=mul_nonneg (Nat.cast_nonneg _) (by linarith only[h]:0≤W)
+  have e:((j:ℝ)+1)≤(n:ℝ):=by exact_mod_cast hj
+@@ -56,7 +55,7 @@
+  (∑j∈s,2*(pop j:ℝ))≤6*m^2:=by
+  have count:=pole_count lp mh hl s inside cap
+  have hpos:0≤h:=by linarith
+- have sp:=Real.sin_le (div_nonneg hpos (mul_nonneg (by norm_num) lp.le))
++ have sp := Real.sin_le (show 0 ≤ h / (4 * L) by positivity)
+  have sc:2*L*sin (h/(4*L))≤h/2:=by
+   calc _≤2*L*(h/(4*L)):=mul_le_mul_of_nonneg_left sp (by positivity)
+        _=h/2:=by field_simp;ring
+--- a/SphericalDesigns/WindTail/NativeCapSum.lean
++++ b/SphericalDesigns/WindTail/NativeCapSum.lean
+@@ -2,25 +2,26 @@
+ import SphericalDesigns.Mass954.AbelIdentity
+ namespace SphericalDesigns.Mask.Tail
+ open Real Finset Sample Coefficients SphericalDesigns.Wind SphericalDesigns.Polar
+-open SphericalDesigns.Construction.Latitude.PhysicalMass954
++open SphericalDesigns.Construction.Latitude
++open PhysicalMass954 (actual_rounding actual_increment)
+ noncomputable section
+ set_option maxHeartbeats 1000000
+ set_option maxRecDepth 65536
+ theorem original954_upper(j:ℕ)(jn:j<504):
+- mass j≤400 ∨ (mass j:ℝ)≤2*954*sin (mesh 954 1009/(4*954))*wScale 954 (centerAt 954 1009 j)+11/2:=by
++ PhysicalMass954.mass j≤400 ∨ (PhysicalMass954.mass j:ℝ)≤2*954*sin (mesh 954 1009/(4*954))*wScale 954 (centerAt 954 1009 j)+11/2:=by
+  by_cases e:22≤j ∧ j+1≤482
+  · right
+    have a:=actual_rounding j e.1 (by omega);have b:=actual_rounding (j+1) (by omega) e.2
+-   change |discrepancy j|≤1 at a;change |discrepancy (j+1)|≤1 at b
++   change |PhysicalMass954.discrepancy j|≤1 at a;change |PhysicalMass954.discrepancy (j+1)|≤1 at b
+    have inc:=actual_increment (⟨j,jn⟩:Fin 504)
+-   change (mass j:ℝ)-ideal j=discrepancy (j+1)-discrepancy j at inc
+-   have id:ideal j=2*954*sin (mesh 954 1009/(4*954))*wScale 954 (centerAt 954 1009 j):=by
+-    unfold ideal α mesh Tperiod centerAt wScale mesh Tperiod
++   change (PhysicalMass954.mass j:ℝ)-PhysicalMass954.ideal j=PhysicalMass954.discrepancy (j+1)-PhysicalMass954.discrepancy j at inc
++   have id:PhysicalMass954.ideal j=2*954*sin (mesh 954 1009/(4*954))*wScale 954 (centerAt 954 1009 j):=by
++    unfold PhysicalMass954.ideal PhysicalMass954.α mesh Tperiod centerAt wScale mesh Tperiod
+     norm_num
+     ring_nf
+    rw[←id];linarith only[inc,(abs_le.mp a).1,(abs_le.mp b).2]
+  · left
+-   have chk:∀i:Fin 504,¬(22≤i.val ∧ i.val+1≤482)→mass i.val≤400:=by decide +kernel
++   have chk:∀i:Fin 504,¬(22 ≤ i.val ∧ i.val + 1 ≤ 482)→PhysicalMass954.mass i.val≤400:=by decide +kernel
+    exact chk ⟨j,jn⟩ e
+ /-- Worst possible true sign loss on an arbitrary original cap subset;
+ arbitrary unequal masses on the two sites are allowed in the use of max. -/
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -13,3 +13,10 @@
+ 
+ [[lean_lib]]
+ name = "FixedPointTheorems"
++
++[[lean_lib]]
++name = "SpinShell"
++
++[[lean_lib]]
++name = "DenseReaders"
++precompileModules = true

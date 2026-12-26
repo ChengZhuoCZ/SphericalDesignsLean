@@ -1,0 +1,13 @@
+import SphericalDesigns
+#print axioms SphericalDesigns.Polar.all_C_distinct_seeds
+#print axioms SphericalDesigns.Construction.Window.physical_unit_mass
+#print axioms SphericalDesigns.Construction.Transition.relative_sinc
+#print axioms SphericalDesigns.Construction.Transition.medium_central_energy
+#print axioms SphericalDesigns.Construction.Transition.Mass.chosen_row
+#print axioms SphericalDesigns.Construction.Transition.Mass.cumulative
+#print axioms SphericalDesigns.Construction.Transition.Geom.spacing_range
+#print axioms SphericalDesigns.Construction.Transition.Geom.actual_transition_geometry
+#print axioms SphericalDesigns.Construction.Transition.Geom.actual_transition_box_entry
+#print axioms SphericalDesigns.Construction.Transition.true_sinc_factors
+#print axioms SphericalDesigns.Construction.Transition.localized_to_global
+#print axioms SphericalDesigns.Construction.Transition.final_image_radius

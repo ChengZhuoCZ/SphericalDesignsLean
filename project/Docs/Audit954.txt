@@ -1,0 +1,31 @@
+SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.exists_distinct_zonal :
+  ∃ nodes, Function.Injective nodes ∧ ∀ (l : ℕ), 0 < l → l ≤ 953 → SphericalDesigns.Polar.harmonicResidual nodes 0 l = 0
+'SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.exists_distinct_zonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.actual_frame_suffices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.from_radial_and_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.High.high_only (q : ↑chartCell)
+  (y : SphericalDesigns.Polar.OscRows 953) (h : SphericalDesigns.Construction.Orders.HighOnly y) :
+  191 / 10 ^ 5 * ‖y‖ ^ 2 ≤ actualFrame q y
+'SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.High.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.High.high_only' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.High.pair_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.High.from_low
+  (low : ∀ (q : ↑chartCell) (m : Fin 953), SphericalDesigns.Construction.Staggered.order m < 310 → High.Lower q m)
+  (dual : ∀ (q : ↑chartCell) (i : Fin 6), High.Dual q i) : SphericalDesigns.HasSquareDesign 953
+'SphericalDesigns.Construction.Latitude.PhysicalMass954.BoxCert.High.from_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SphericalDesigns.Dense.C954.done' depends on axioms: [propext, Quot.sound]
+'SphericalDesigns.ManuscriptChecks.all_polynomials_953' depends on axioms: [propext, Classical.choice, Quot.sound]

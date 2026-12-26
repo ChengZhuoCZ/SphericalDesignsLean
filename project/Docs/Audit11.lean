@@ -1,0 +1,9 @@
+import SphericalDesigns.ExactC313Left.Native
+import SphericalDesigns.SeedPointSeparation
+#print axioms SphericalDesigns.ExactC313.true_endpoint_lower
+#print axioms SphericalDesigns.ExactC313Left.true_left_lower
+#print axioms SphericalDesigns.ExactC313Left.grouped_larger_basis
+#print axioms SphericalDesigns.ExactC313Left.native_orders
+#print axioms SphericalDesigns.Polar.verified_seed_margin
+#print axioms SphericalDesigns.Polar.native_coeff_norm
+#print axioms SphericalDesigns.Polar.common_radial_basis

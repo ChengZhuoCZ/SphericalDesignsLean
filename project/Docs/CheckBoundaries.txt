@@ -1,0 +1,2 @@
+'SphericalDesigns.ManuscriptChecks.final_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphericalDesigns.ManuscriptChecks.upper_join' depends on axioms: [propext, Classical.choice, Quot.sound]

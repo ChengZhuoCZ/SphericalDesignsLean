@@ -1,0 +1,19 @@
+import SphericalDesigns.TransitionFourier
+import SphericalDesigns.UniformFrames
+import SphericalDesigns.PeriodEnergy
+import SphericalDesigns.PolarEnergy
+import SphericalDesigns.PhysicalMoments
+import SphericalDesigns.TransitionParameters
+import SphericalDesigns.UniformNoAlias
+import SphericalDesigns.SeedCardinality
+#print axioms SphericalDesigns.Construction.Window.both_physical_moments
+#print axioms SphericalDesigns.Construction.PolarSampling.weighted_energy
+#print axioms SphericalDesigns.Construction.Transition.cover
+#print axioms SphericalDesigns.Construction.FiniteBand.central_population
+#print axioms SphericalDesigns.Construction.FiniteBand.full_mode_energy
+#print axioms SphericalDesigns.Construction.Sampling.displacement_thresholds
+#print axioms SphericalDesigns.Construction.Sampling.two_lattice_sampling
+#print axioms SphericalDesigns.Construction.Sampling.packet_plancherel
+#print axioms SphericalDesigns.Polar.labelled_seed_separated
+#print axioms SphericalDesigns.Construction.Transition.derivative_energy
+#print axioms SphericalDesigns.Construction.Transition.polar_saving

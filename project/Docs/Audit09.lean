@@ -1,0 +1,17 @@
+import SphericalDesigns.PhaseSeparation
+import SphericalDesigns.ChartCorrection
+import SphericalDesigns.ThirdTaylor
+import SphericalDesigns.RefinedAcceptance
+import SphericalDesigns.DiscreteFourier
+import SphericalDesigns.FourierTails
+import SphericalDesigns.ZonalHessian
+#print axioms SphericalDesigns.Polar.true_third_remainder
+#print axioms SphericalDesigns.Polar.design_of_tangent_correction
+#print axioms SphericalDesigns.Polar.exact_of_actual_zero
+#print axioms SphericalDesigns.Polar.continuous_scaledRows
+#print axioms SphericalDesigns.Polar.zonal_hessian_direction
+#print axioms SphericalDesigns.Polar.same_group_separated
+#print axioms SphericalDesigns.weighted_right_inverse
+#print axioms SphericalDesigns.refined_finite_selfmap
+#print axioms SphericalDesigns.Construction.sampled_coefficients
+#print axioms SphericalDesigns.Construction.coefficient_tail

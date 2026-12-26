@@ -1,0 +1,3 @@
+import SphericalDesigns.TrueHarmonicTests
+#print axioms SphericalDesigns.Polar.exactTo_of_zero_sample_sums
+#print axioms SphericalDesigns.Polar.mode_area_zero

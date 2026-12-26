@@ -1,0 +1,5 @@
+'SphericalDesigns.ManuscriptChecks.wrong_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphericalDesigns.signed_taylor_sample_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphericalDesigns.ManuscriptChecks.separate_reserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphericalDesigns.Construction.Dual.sum_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphericalDesigns.Construction.Dual.combined_radius' depends on axioms: [propext, Classical.choice, Quot.sound]

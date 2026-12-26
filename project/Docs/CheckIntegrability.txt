@@ -1,0 +1,13 @@
+SphericalDesigns.ManuscriptChecks.exact_paper_statement_with_integrability (t : ℤ) (ht : 1 ≤ t) :
+  ∃ (X : Finset ↑(Metric.sphere 0 1)),
+    ↑X.card = (t + 1) ^ 2 ∧
+      ∀ (p : MvPolynomial (Fin 3) ℝ),
+        ↑p.totalDegree ≤ t →
+          Integrable (fun (x : ↑(Metric.sphere 0 1)) => (MvPolynomial.eval fun (i : Fin 3) => ↑x i) p)
+              (ENNReal.ofReal (1 / (4 * Real.pi)) • volume.toSphere) ∧
+            1 / ↑X.card * ∑ x ∈ X, (MvPolynomial.eval fun (i : Fin 3) => ↑x i) p =
+              ∫ (x : ↑(Metric.sphere 0 1)),
+                (MvPolynomial.eval fun (i : Fin 3) => ↑x i) p ∂ENNReal.ofReal (1 / (4 * Real.pi)) • volume.toSphere
+'SphericalDesigns.ManuscriptChecks.exact_paper_statement_with_integrability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

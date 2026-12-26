@@ -1,0 +1,61 @@
+def SphericalDesigns.Dense.During : (ℕ → Bool) → ℕ → ℕ → Prop :=
+fun f a b => ∀ (u : ℕ), a ≤ u → u < b → f u = true
+structure SphericalDesigns.Dense.Passed (T : Integrals) (D : Data) (ps : List Plan) : Prop
+number of parameters: 3
+fields:
+  SphericalDesigns.Dense.Passed.form : groupFit (dim D) ps = true
+  SphericalDesigns.Dense.Passed.same : links D ps = true
+  SphericalDesigns.Dense.Passed.all : totalRows (dim D) (base T D) ps
+constructor:
+  SphericalDesigns.Dense.Passed.mk {T : Integrals} {D : Data} {ps : List Plan} (form : groupFit (dim D) ps = true)
+    (same : links D ps = true) (all : totalRows (dim D) (base T D) ps) : Passed T D ps
+structure SphericalDesigns.Dense.Ready (A : Chart) (E O : Data) (ps : List Plan) : Prop
+number of parameters: 4
+fields:
+  SphericalDesigns.Dense.Ready.geo : chartOk A = true
+  SphericalDesigns.Dense.Ready.even : dataBounds E = true
+  SphericalDesigns.Dense.Ready.odd : dataBounds O = true
+  SphericalDesigns.Dense.Ready.eSamples : matchesChart A 0 E = true
+  SphericalDesigns.Dense.Ready.oSamples : matchesChart A 1 O = true
+  SphericalDesigns.Dense.Ready.eBasis : polynomialOk (dim E) 0 E.bank.poly = true
+  SphericalDesigns.Dense.Ready.oBasis : polynomialOk (dim O) 1 O.bank.poly = true
+  SphericalDesigns.Dense.Ready.bands : zonalOk A E = true
+  SphericalDesigns.Dense.Ready.first : singletonFirst ps = true
+  SphericalDesigns.Dense.Ready.e : Passed integralTable E ps
+  SphericalDesigns.Dense.Ready.o : Witness integralTable O
+constructor:
+  SphericalDesigns.Dense.Ready.mk {A : Chart} {E O : Data} {ps : List Plan} (geo : chartOk A = true)
+    (even : dataBounds E = true) (odd : dataBounds O = true) (eSamples : matchesChart A 0 E = true)
+    (oSamples : matchesChart A 1 O = true) (eBasis : polynomialOk (dim E) 0 E.bank.poly = true)
+    (oBasis : polynomialOk (dim O) 1 O.bank.poly = true) (bands : zonalOk A E = true) (first : singletonFirst ps = true)
+    (e : Passed integralTable E ps) (o : Witness integralTable O) : Ready A E O ps
+def SphericalDesigns.Dense.Completed : ℕ → Prop :=
+fun L => ∃ A E O ps, A.L = L ∧ Ready A E O ps
+theorem SphericalDesigns.Dense.Q9990.row499 : During
+  (run (dim Q9990.config) (base integralTable Q9990.config) Q9990.series) 499 500 :=
+verify_steps Q9990.row499._proof_1
+theorem SphericalDesigns.Dense.Q9991.row498 : During
+  (run (dim Q9991.config) (base integralTable Q9991.config) Q9991.series) 498 499 :=
+verify_steps Q9991.row498._proof_1
+theorem SphericalDesigns.Dense.C999.even : matchesChart C999.chart 0 Q9990.config = true :=
+C999.even._proof_1
+theorem SphericalDesigns.Dense.C999.odd : matchesChart C999.chart 1 Q9991.config = true :=
+C999.odd._proof_1
+theorem SphericalDesigns.Dense.C999.done : Completed 999 :=
+Exists.intro C999.chart
+  (Exists.intro Q9990.config
+    (Exists.intro Q9991.config
+      (Exists.intro Q9990.series
+        ⟨rfl,
+          { geo := C999.geometry, even := C999.sizeE, odd := C999.sizeO, eSamples := C999.even, oSamples := C999.odd,
+            eBasis := C999.polyE, oBasis := C999.polyO, bands := C999.moments, first := C999.first, e := C999.rows,
+            o := Q9991.certified }⟩)))
+'SphericalDesigns.Dense.verify_steps' depends on axioms: [propext, Quot.sound]
+'SphericalDesigns.Dense.Q9990.row499' depends on axioms: [propext, Quot.sound]
+'SphericalDesigns.Dense.Q9991.row498' depends on axioms: [propext, Quot.sound]
+'SphericalDesigns.Dense.C999.rows' depends on axioms: [propext, Quot.sound]
+'SphericalDesigns.Dense.Q9991.certified' depends on axioms: [propext, Quot.sound]
+'SphericalDesigns.Dense.C999.geometry' does not depend on any axioms
+'SphericalDesigns.Dense.C999.moments' depends on axioms: [propext]
+'SphericalDesigns.Dense.C999.done' depends on axioms: [propext, Quot.sound]
+'SphericalDesigns.ManuscriptChecks.last_count' depends on axioms: [propext, Classical.choice, Quot.sound]

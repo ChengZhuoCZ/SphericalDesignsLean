@@ -1,0 +1,32 @@
+@[reducible] def SphericalDesigns.Ambient : Type :=
+EuclideanSpace ℝ (Fin 3)
+@[reducible] def SphericalDesigns.Sphere2 : Set Ambient :=
+Metric.sphere 0 1
+def SphericalDesigns.area : Measure ↑Sphere2 :=
+volume.toSphere
+def SphericalDesigns.normalizedArea : Measure ↑Sphere2 :=
+(area Set.univ)⁻¹ • area
+def SphericalDesigns.HasSquareDesign : ℕ → Prop :=
+fun (t : ℕ) => ∃ (x : Fin ((t + 1) ^ 2) → ↑Sphere2), Function.Injective x ∧ ExactTo t x
+def SphericalDesigns.ExactTo : {n : ℕ} → ℕ → (Fin n → ↑Sphere2) → Prop :=
+fun {n : ℕ} (t : ℕ) (x : Fin n → ↑Sphere2) =>
+  ∀ (p : Poly),
+    MvPolynomial.totalDegree p ≤ t →
+      (↑n)⁻¹ * ∑ j : Fin n, restrictPoly p (x j) = ∫ (y : ↑Sphere2), restrictPoly p y ∂normalizedArea
+def SphericalDesigns.restrictPoly : Poly → ↑Sphere2 → ℝ :=
+fun (p : Poly) (x : ↑Sphere2) => (MvPolynomial.eval fun (j : Fin 3) => ↑x j) p
+def SphericalDesigns.degreeRestrictions : ℤ → Set (↑Sphere2 → ℝ) :=
+fun (t : ℤ) => {f : ↑Sphere2 → ℝ | ∃ (p : MvPolynomial (Fin 3) ℝ), ↑p.totalDegree ≤ t ∧ f = restrictPoly p}
+SphericalDesigns.points_as_integer (t : ℤ) (ht : 1 ≤ t) : ↑(Fintype.card (Fin ((t.toNat + 1) ^ 2))) = (t + 1) ^ 2
+SphericalDesigns.surfaceArea_total : (area Set.univ).toReal = 4 * Real.pi
+SphericalDesigns.equal_weight_spherical_designs (t : ℤ) (ht : 1 ≤ t) :
+  ∃ (x : Fin ((t.toNat + 1) ^ 2) → ↑Sphere2),
+    Function.Injective x ∧
+      ∀ (p : MvPolynomial (Fin 3) ℝ),
+        ↑p.totalDegree ≤ t →
+          1 / (↑t + 1) ^ 2 * ∑ j : Fin ((t.toNat + 1) ^ 2), (MvPolynomial.eval fun (k : Fin 3) => ↑(x j) k) p =
+            1 / (4 * Real.pi) * ∫ (y : ↑Sphere2), (MvPolynomial.eval fun (k : Fin 3) => ↑y k) p ∂area
+SphericalDesigns.spherical_designs_normalized (t : ℤ) (ht : 1 ≤ t) :
+  ∃ (s : Finset ↑Sphere2),
+    ↑s.card = (t + 1) ^ 2 ∧
+      ∀ f ∈ degreeRestrictions t, 1 / (↑t + 1) ^ 2 * ∑ y ∈ s, f y = ∫ (y : ↑Sphere2), f y ∂normalizedArea

@@ -1,0 +1,11 @@
+import SphericalDesigns.Isometry
+import SphericalDesigns.Grid
+import SphericalDesigns.Legendre
+import SphericalDesigns.RightInverse
+import SphericalDesigns.GramCertificate
+#print axioms SphericalDesigns.second_moment
+#print axioms SphericalDesigns.Grid.nominal_mass
+#print axioms SphericalDesigns.Grid.sine_sum_resonance
+#print axioms SphericalDesigns.Polar.exactTo_of_associated
+#print axioms SphericalDesigns.exists_bounded_right_inverse
+#print axioms SphericalDesigns.GramCertificate.lower_of_residual

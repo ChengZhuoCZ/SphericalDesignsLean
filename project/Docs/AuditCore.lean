@@ -1,0 +1,10 @@
+import SphericalDesigns.FixedPoint
+import SphericalDesigns.SignedSamples
+import SphericalDesigns.Moments
+import SphericalDesigns.LowDegree
+import SphericalDesigns.Separation
+#print axioms SphericalDesigns.degree_one
+#print axioms SphericalDesigns.exactTo_of_reduced
+#print axioms SphericalDesigns.signed_taylor_sample_lower
+#print axioms SphericalDesigns.simultaneous_zero
+#print axioms SphericalDesigns.exists_zero_on_ball

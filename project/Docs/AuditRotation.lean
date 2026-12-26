@@ -1,0 +1,7 @@
+import SphericalDesigns.Rotation
+import SphericalDesigns.RingAlias
+import SphericalDesigns.SignedEnclosure
+#print axioms SphericalDesigns.Polar.longitude_plus_zero
+#print axioms SphericalDesigns.Polar.longitude_minus_zero
+#print axioms SphericalDesigns.rotated_ring_alias
+#print axioms SphericalDesigns.GramCertificate.true_signed_gram_on_unit

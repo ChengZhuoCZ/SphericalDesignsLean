@@ -1,0 +1,14 @@
+import SphericalDesigns.Orbits.Finite.Degree141.Inputs
+
+namespace SphericalDesigns.Orbits.Degree141
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+
+theorem rows1248 : Fast.Chunk cfg 1248 1 :=
+  Fast.Band.valid (r:=29) (k:=4) (s:=2) (by decide +kernel)
+theorem rows1249 : Fast.Chunk cfg 1249 1 :=
+  Fast.Band.valid (r:=29) (k:=6) (s:=2) (by decide +kernel)
+theorem rows1250 : Fast.Chunk cfg 1250 1 :=
+  Fast.Band.valid (r:=29) (k:=8) (s:=2) (by decide +kernel)
+
+end SphericalDesigns.Orbits.Degree141

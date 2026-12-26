@@ -1,0 +1,12 @@
+import SphericalDesigns.Terms954.F100
+import SphericalDesigns.Terms954.F101
+import SphericalDesigns.Terms954.F102
+import SphericalDesigns.Terms954.F103
+import SphericalDesigns.Terms954.F104
+import SphericalDesigns.Terms954.F105
+import SphericalDesigns.Terms954.F106
+import SphericalDesigns.Terms954.F107
+import SphericalDesigns.Terms954.F108
+import SphericalDesigns.Terms954.F109
+namespace SphericalDesigns.Construction.Latitude.Kernel.Characteristic.Wide.Terms954
+end SphericalDesigns.Construction.Latitude.Kernel.Characteristic.Wide.Terms954

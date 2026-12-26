@@ -1,0 +1,23 @@
+import SphericalDesigns.Gram.Index
+import SphericalDesigns.Enclosure.Literal
+
+namespace SphericalDesigns.Construction.Gram.Use01
+set_option maxHeartbeats 0
+set_option maxRecDepth 131072
+noncomputable section
+
+noncomputable def selection : Selection := ⟨0,2,2,wideNat% "AAAB5wHmAeUB5AHjAeIB4QHgAd8B3gHdAdwB2wHaAdkB2AHXAdYB1QHUAdMB0gHRAdABzwHOAc0BzAHLAcoByQHIAccBxgHFAcQBwwHCAcEBwAG/Ab4BvQG8AbsBugG5AbgBtwG2AbUBtAGzAbIBsQGwAa8BrgGtAawBqwGqAakBqAGnAaYBpQGkAaMBogGhAaABnwGeAZ0BnAGbAZoBmQGYAZcBlgGVAZQBkwGSAZEBkAGPAY4BjQGMAYsBigGJAYgBhwGGAYUBhAGDAYIBgQGAAX8BfgF9AXwBewF6AXkBeAF3AXYBdQF0AXMBcgFxAXABbwFuAW0BbAFrAWoBaQFoAWcBZgFlAWQBYwFiAWEBYAFfAV4BXQFcAVsBWgFZAVgBVwFWAVUBVAFTAVIBUQFQAU8BTgFNAUwBSwFKAUkBSAFHAUYBRQFEAUMBQgFBAUABPwE+AT0BPAE7AToBOQE4ATcBNgE1ATQBMwEyATEBMAEvAS4BLQEsASsBKgEpASgBJwEmASUBJAEjASIBIQEgAR8BHgEdARwBGwEaARkBGAEXARYBFQEUARMBEgERARABDwEOAQ0BDAELAQoBCQEIAQcBBgEFAQQBAwECAQEBAAD/AP4A/QD8APsA+gD5APgA9wD2APUA9ADzAPIA8QDwAO8A7gDtAOwA6wDqAOkA6ADnAOYA5QDkAOMA4gDhAOAA3wDeAN0A3ADbANoA2QDYANcA1gDVANQA0wDSANEA0ADPAM4AzQDMAMsAygDJAMgAxwDGAMUAxADDAMIAwQDAAL8AvgC9ALwAuwC6ALkAuAC3ALYAtQC0ALMAsgCxALAArwCuAK0ArACrAKoAqQCoAKcApgClAKQAowCiAKEAoACfAJ4AnQCcAJsAmgCZAJgAlwCWAJUAlACTAJIAkQCQAI8AjgCNAIwAiwCKAIkAiACHAIYAhQCEAIMAggCBAIAAfwB+AH0AfAB7AHoAeQB4AHcAdgB1AHQAcwByAHEAcABvAG4AbQBsAGsAagBpAGgAZwBmAGUAZABjAGIAYQBgAF8AXgBdAFwAWwBaAFkAWABXAFYAVQBUAFMAUgBRAFAATwBOAE0ATABLAEoASQBIAEcARgBFAEQAQwBCAEEAQAA/AD4APQA8ADsAOgA5ADgANwA2ADUANAAzADIAMQAwAC8ALgAtACwAKwAqACkAKAAnACYAJQAkACMAIgAhACAAHwAeAB0AHAAbABoAGQAYABcAFgAVABQAEwASABEAEAAPAA4ADQAMAAsACgAJAAgABwAGAAUABAADAAIAAQAA"⟩
+
+theorem row0 : selection.run directory entries 0 32 := by decide +kernel
+theorem row32 : selection.run directory entries 32 32 := by decide +kernel
+theorem row64 : selection.run directory entries 64 32 := by decide +kernel
+theorem row96 : selection.run directory entries 96 32 := by decide +kernel
+theorem row128 : selection.run directory entries 128 32 := by decide +kernel
+theorem row160 : selection.run directory entries 160 32 := by decide +kernel
+theorem row192 : selection.run directory entries 192 32 := by decide +kernel
+theorem row224 : selection.run directory entries 224 20 := by decide +kernel
+
+theorem valid : WeightsFit (selection.weights directory) (selection.spec directory) :=
+  Selection.fit directory_ok (Selection.append (Selection.append (Selection.append row0 row32) (Selection.append row64 row96)) (Selection.append (Selection.append row128 row160) (Selection.append row192 row224)))
+end
+end SphericalDesigns.Construction.Gram.Use01

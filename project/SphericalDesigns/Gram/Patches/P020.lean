@@ -1,0 +1,34 @@
+import SphericalDesigns.Gram.Patches.P020.B000
+import SphericalDesigns.Gram.Patches.P020.B001
+import SphericalDesigns.Gram.Patches.P020.B002
+import SphericalDesigns.Gram.Patches.P020.B003
+import SphericalDesigns.Gram.Patches.P020.B004
+
+namespace SphericalDesigns.Construction.Gram.P020
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 131072
+set_option Elab.async false
+noncomputable def byBlock : ℕ → Sheet
+  | 0 => B000.getLine
+  | 1 => B001.getLine
+  | 2 => B002.getLine
+  | 3 => B003.getLine
+  | 4 => B004.getLine
+  | _ => 0
+
+noncomputable def saved := Patch.pages 36 byBlock
+noncomputable def sheet := patch.trim saved
+theorem done : patch.ready bank saved 0 patch.top := by
+  apply Patch.from_pages (u:=5) (by decide) (by decide +kernel)
+  intro j
+  fin_cases j
+  · exact B000.done
+  · exact B001.done
+  · exact B002.done
+  · exact B003.done
+  · exact B004.done
+
+theorem good : Exact bank patch.w sheet := Patch.exact limit bounded done
+end
+end SphericalDesigns.Construction.Gram.P020

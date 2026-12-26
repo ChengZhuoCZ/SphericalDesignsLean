@@ -1,0 +1,11 @@
+import SphericalDesigns.Mass954.FastIn
+namespace SphericalDesigns.Construction.Latitude.PhysicalMass954.Fast
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def vvR21: Int := 0x0
+theorem bbR21:(scan B (fun k=>ig (672+k)) 32).1=vvR21:=by decide +kernel
+def vvF21: Int := -0x20000000000000000000000000300000000000000000000000002000000000000000000000000020000000000000000000000000200000000000000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffefffffffffffffffffffffffffdfffffffffffffffffffffffffdfffffffffffffffffffffffffdfffffffffffffffffffffffffefffffffffffffffffffffffffeffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffeffffffffffffffffffffffffff
+theorem bbF21:(scan B (fun k=>(kd false) (672+k)) 32).1=vvF21:=by decide +kernel
+def vvT21: Int := 0x0
+theorem bbT21:(scan B (fun k=>(kd true) (672+k)) 32).1=vvT21:=by decide +kernel
+end SphericalDesigns.Construction.Latitude.PhysicalMass954.Fast

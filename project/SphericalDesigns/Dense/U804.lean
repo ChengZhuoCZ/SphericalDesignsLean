@@ -1,0 +1,56 @@
+import SphericalDesigns.Dense.Range
+import SphericalDesigns.Dense.Charts.C756
+import SphericalDesigns.Dense.Charts.C757
+import SphericalDesigns.Dense.Charts.C758
+import SphericalDesigns.Dense.Charts.C759
+import SphericalDesigns.Dense.Charts.C760
+import SphericalDesigns.Dense.Charts.C761
+import SphericalDesigns.Dense.Charts.C762
+import SphericalDesigns.Dense.Charts.C763
+import SphericalDesigns.Dense.Charts.C764
+import SphericalDesigns.Dense.Charts.C765
+import SphericalDesigns.Dense.Charts.C766
+import SphericalDesigns.Dense.Charts.C767
+import SphericalDesigns.Dense.Charts.C768
+import SphericalDesigns.Dense.Charts.C769
+import SphericalDesigns.Dense.Charts.C770
+import SphericalDesigns.Dense.Charts.C771
+import SphericalDesigns.Dense.Charts.C772
+import SphericalDesigns.Dense.Charts.C773
+import SphericalDesigns.Dense.Charts.C774
+import SphericalDesigns.Dense.Charts.C775
+import SphericalDesigns.Dense.Charts.C776
+import SphericalDesigns.Dense.Charts.C777
+import SphericalDesigns.Dense.Charts.C778
+import SphericalDesigns.Dense.Charts.C779
+import SphericalDesigns.Dense.Charts.C780
+import SphericalDesigns.Dense.Charts.C781
+import SphericalDesigns.Dense.Charts.C782
+import SphericalDesigns.Dense.Charts.C783
+import SphericalDesigns.Dense.Charts.C784
+import SphericalDesigns.Dense.Charts.C785
+import SphericalDesigns.Dense.Charts.C786
+import SphericalDesigns.Dense.Charts.C787
+import SphericalDesigns.Dense.Charts.C788
+import SphericalDesigns.Dense.Charts.C789
+import SphericalDesigns.Dense.Charts.C790
+import SphericalDesigns.Dense.Charts.C791
+import SphericalDesigns.Dense.Charts.C792
+import SphericalDesigns.Dense.Charts.C793
+import SphericalDesigns.Dense.Charts.C794
+import SphericalDesigns.Dense.Charts.C795
+import SphericalDesigns.Dense.Charts.C796
+import SphericalDesigns.Dense.Charts.C797
+import SphericalDesigns.Dense.Charts.C798
+import SphericalDesigns.Dense.Charts.C799
+import SphericalDesigns.Dense.Charts.C800
+import SphericalDesigns.Dense.Charts.C801
+import SphericalDesigns.Dense.Charts.C802
+import SphericalDesigns.Dense.Charts.C803
+import SphericalDesigns.Dense.Charts.C804
+
+namespace SphericalDesigns.Dense
+set_option maxHeartbeats 1600000
+theorem U804 : Span 756 805 :=
+  (Span.append (Span.append (Span.append (Span.append (Span.append (oneSpan C756.done) (Span.append (oneSpan C757.done) (oneSpan C758.done))) (Span.append (oneSpan C759.done) (Span.append (oneSpan C760.done) (oneSpan C761.done)))) (Span.append (Span.append (oneSpan C762.done) (Span.append (oneSpan C763.done) (oneSpan C764.done))) (Span.append (oneSpan C765.done) (Span.append (oneSpan C766.done) (oneSpan C767.done))))) (Span.append (Span.append (Span.append (oneSpan C768.done) (Span.append (oneSpan C769.done) (oneSpan C770.done))) (Span.append (oneSpan C771.done) (Span.append (oneSpan C772.done) (oneSpan C773.done)))) (Span.append (Span.append (oneSpan C774.done) (Span.append (oneSpan C775.done) (oneSpan C776.done))) (Span.append (oneSpan C777.done) (Span.append (oneSpan C778.done) (oneSpan C779.done)))))) (Span.append (Span.append (Span.append (Span.append (oneSpan C780.done) (Span.append (oneSpan C781.done) (oneSpan C782.done))) (Span.append (oneSpan C783.done) (Span.append (oneSpan C784.done) (oneSpan C785.done)))) (Span.append (Span.append (oneSpan C786.done) (Span.append (oneSpan C787.done) (oneSpan C788.done))) (Span.append (oneSpan C789.done) (Span.append (oneSpan C790.done) (oneSpan C791.done))))) (Span.append (Span.append (Span.append (oneSpan C792.done) (Span.append (oneSpan C793.done) (oneSpan C794.done))) (Span.append (oneSpan C795.done) (Span.append (oneSpan C796.done) (oneSpan C797.done)))) (Span.append (Span.append (oneSpan C798.done) (Span.append (oneSpan C799.done) (oneSpan C800.done))) (Span.append (Span.append (oneSpan C801.done) (oneSpan C802.done)) (Span.append (oneSpan C803.done) (oneSpan C804.done)))))))
+end SphericalDesigns.Dense

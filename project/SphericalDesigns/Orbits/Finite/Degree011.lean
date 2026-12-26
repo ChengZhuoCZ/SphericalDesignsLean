@@ -1,0 +1,37 @@
+import SphericalDesigns.Orbits.Certified
+
+namespace SphericalDesigns.Orbits.Degree011
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+
+def samples : List Sample := [
+  ⟨0, 1949544892817457283072, ⟨true, true⟩⟩,
+  ⟨34458031214091866233522, 700430293461044739308, ⟨true, false⟩⟩,
+  ⟨65826008675754805954461, -4430765802655182990742, ⟨true, false⟩⟩,
+  ⟨102494188240467775691245, -4187777685997711523840, ⟨true, false⟩⟩,
+  ⟨125204227740634742301432, 151115727451828646838272, ⟨false, false⟩⟩,
+  ⟨144155591958649684147217, -151115727451828646838272, ⟨false, false⟩⟩]
+
+def columns : List ℕ := [
+  0x1008f0000000fcaa00200010450001f49cf243002079129ae00200000000,
+  0xfb4500000011bc50020000dcfd002500b62bb001cee082f500200000000,
+  0x10f7d0000000a86a002000166040011f283f7d002790fbf0600200000000,
+  0xeb3000000016c64002000094ce00303c5a1820017eee70e900200000000,
+  0x109cf0000000d3fb0020001262b0019a58cddc002304d29b100200000000,
+  0x100000000001000000200010000001c7f300000026d25000000200000000,
+  0x100000000001000000200010000003675100000014043000000200000000]
+
+def cfg : Cfg :=
+  ⟨11, 4, true, 6, 7,
+    2^77, 2^31, 2^37, 2^18, 2^11, 2^22, 2^16,
+    44, 17,
+    (fun i => samples.getD i ⟨0, 0, ⟨false, false⟩⟩), (fun j => columns.getD j 0)⟩
+
+theorem geometry : cfg.checkGeometry = true := by decide +kernel
+
+theorem rows0 : cfg.block 0 7 = true := by decide +kernel
+
+theorem design : HasSquareDesign 11 :=
+  cfg.certified geometry rows0
+
+end SphericalDesigns.Orbits.Degree011

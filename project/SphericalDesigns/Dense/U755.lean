@@ -1,0 +1,52 @@
+import SphericalDesigns.Dense.Range
+import SphericalDesigns.Dense.Charts.C711
+import SphericalDesigns.Dense.Charts.C712
+import SphericalDesigns.Dense.Charts.C713
+import SphericalDesigns.Dense.Charts.C714
+import SphericalDesigns.Dense.Charts.C715
+import SphericalDesigns.Dense.Charts.C716
+import SphericalDesigns.Dense.Charts.C717
+import SphericalDesigns.Dense.Charts.C718
+import SphericalDesigns.Dense.Charts.C719
+import SphericalDesigns.Dense.Charts.C720
+import SphericalDesigns.Dense.Charts.C721
+import SphericalDesigns.Dense.Charts.C722
+import SphericalDesigns.Dense.Charts.C723
+import SphericalDesigns.Dense.Charts.C724
+import SphericalDesigns.Dense.Charts.C725
+import SphericalDesigns.Dense.Charts.C726
+import SphericalDesigns.Dense.Charts.C727
+import SphericalDesigns.Dense.Charts.C728
+import SphericalDesigns.Dense.Charts.C729
+import SphericalDesigns.Dense.Charts.C730
+import SphericalDesigns.Dense.Charts.C731
+import SphericalDesigns.Dense.Charts.C732
+import SphericalDesigns.Dense.Charts.C733
+import SphericalDesigns.Dense.Charts.C734
+import SphericalDesigns.Dense.Charts.C735
+import SphericalDesigns.Dense.Charts.C736
+import SphericalDesigns.Dense.Charts.C737
+import SphericalDesigns.Dense.Charts.C738
+import SphericalDesigns.Dense.Charts.C739
+import SphericalDesigns.Dense.Charts.C740
+import SphericalDesigns.Dense.Charts.C741
+import SphericalDesigns.Dense.Charts.C742
+import SphericalDesigns.Dense.Charts.C743
+import SphericalDesigns.Dense.Charts.C744
+import SphericalDesigns.Dense.Charts.C745
+import SphericalDesigns.Dense.Charts.C746
+import SphericalDesigns.Dense.Charts.C747
+import SphericalDesigns.Dense.Charts.C748
+import SphericalDesigns.Dense.Charts.C749
+import SphericalDesigns.Dense.Charts.C750
+import SphericalDesigns.Dense.Charts.C751
+import SphericalDesigns.Dense.Charts.C752
+import SphericalDesigns.Dense.Charts.C753
+import SphericalDesigns.Dense.Charts.C754
+import SphericalDesigns.Dense.Charts.C755
+
+namespace SphericalDesigns.Dense
+set_option maxHeartbeats 1600000
+theorem U755 : Span 711 756 :=
+  (Span.append (Span.append (Span.append (Span.append (Span.append (oneSpan C711.done) (oneSpan C712.done)) (Span.append (oneSpan C713.done) (Span.append (oneSpan C714.done) (oneSpan C715.done)))) (Span.append (Span.append (oneSpan C716.done) (Span.append (oneSpan C717.done) (oneSpan C718.done))) (Span.append (oneSpan C719.done) (Span.append (oneSpan C720.done) (oneSpan C721.done))))) (Span.append (Span.append (Span.append (oneSpan C722.done) (oneSpan C723.done)) (Span.append (oneSpan C724.done) (Span.append (oneSpan C725.done) (oneSpan C726.done)))) (Span.append (Span.append (oneSpan C727.done) (Span.append (oneSpan C728.done) (oneSpan C729.done))) (Span.append (oneSpan C730.done) (Span.append (oneSpan C731.done) (oneSpan C732.done)))))) (Span.append (Span.append (Span.append (Span.append (oneSpan C733.done) (oneSpan C734.done)) (Span.append (oneSpan C735.done) (Span.append (oneSpan C736.done) (oneSpan C737.done)))) (Span.append (Span.append (oneSpan C738.done) (Span.append (oneSpan C739.done) (oneSpan C740.done))) (Span.append (oneSpan C741.done) (Span.append (oneSpan C742.done) (oneSpan C743.done))))) (Span.append (Span.append (Span.append (oneSpan C744.done) (Span.append (oneSpan C745.done) (oneSpan C746.done))) (Span.append (oneSpan C747.done) (Span.append (oneSpan C748.done) (oneSpan C749.done)))) (Span.append (Span.append (oneSpan C750.done) (Span.append (oneSpan C751.done) (oneSpan C752.done))) (Span.append (oneSpan C753.done) (Span.append (oneSpan C754.done) (oneSpan C755.done)))))))
+end SphericalDesigns.Dense

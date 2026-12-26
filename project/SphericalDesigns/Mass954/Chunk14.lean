@@ -1,0 +1,11 @@
+import SphericalDesigns.Mass954.FastIn
+namespace SphericalDesigns.Construction.Latitude.PhysicalMass954.Fast
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def vvR14: Int := -0x38733bc5fffffffffffffffffffc4b63f4ffffffffffffffffffe2388c50ffffffffffffffffffeb46690a000000000000000000188afb8cfffffffffffffffffff3f0fbc7fffffffffffffffffff5d891470000000000000000001f769440fffffffffffffffffffad48a850000000000000000000071605000000000000000000031a0a90a000000000000000000188a9be20000000000000000002dcccc5afffffffffffffffffffba3d6b3fffffffffffffffffffac1ac3f0000000000000000002cacd3990000000000000000001bc064c7ffffffffffffffffffc9972d4400000000000000000026413fe0ffffffffffffffffffcdcce49f0000000000000000002793f068ffffffffffffffffffcfb8d0ae0000000000000000002da976e9ffffffffffffffffffdd9c640effffffffffffffffffcfddffda0000000000000000000659880c0000000000000000000bce9f87ffffffffffffffffffe23c715a00000000000000000002e1aba3fffffffffffffffffff89bbe70ffffffffffffffffffc5879270ffffffffffffffffffe301839a
+theorem bbR14:(scan B (fun k=>ig (448+k)) 32).1=vvR14:=by decide +kernel
+def vvF14: Int := 0x0
+theorem bbF14:(scan B (fun k=>(kd false) (448+k)) 32).1=vvF14:=by decide +kernel
+def vvT14: Int := 0x0
+theorem bbT14:(scan B (fun k=>(kd true) (448+k)) 32).1=vvT14:=by decide +kernel
+end SphericalDesigns.Construction.Latitude.PhysicalMass954.Fast
